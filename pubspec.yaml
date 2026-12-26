@@ -1,0 +1,50 @@
+name: study_guide_sppu
+description: Offline-first Flutter mobile and web study guide for SPPU BE AI & DS Semester VIII (2020 course).
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.6.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/study_data.json
+  fonts:
+    - family: Gabarito
+      fonts:
+        - asset: assets/fonts/Gabarito-500.ttf
+          weight: 500
+        - asset: assets/fonts/Gabarito-700.ttf
+          weight: 700
+        - asset: assets/fonts/Gabarito-800.ttf
+          weight: 800
+    - family: Figtree
+      fonts:
+        - asset: assets/fonts/Figtree-400.ttf
+          weight: 400
+        - asset: assets/fonts/Figtree-500.ttf
+          weight: 500
+        - asset: assets/fonts/Figtree-600.ttf
+          weight: 600
+    - family: NotoSansDevanagari
+      fonts:
+        - asset: assets/fonts/NotoSansDevanagari-400.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSansDevanagari-600.ttf
+          weight: 600
+    - family: NotoSansMath
+      fonts:
+        - asset: assets/fonts/NotoSansMath-400.ttf
+          weight: 400
