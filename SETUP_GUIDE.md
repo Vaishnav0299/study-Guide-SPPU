@@ -29,11 +29,15 @@ No server, install, or internet connection required:
 ## 3. Install Required SDKs (Windows)
 
 ### Flutter SDK
-Install via `choco`, `winget`, or the official zip (extract to a path without spaces, e.g. `C:\src\flutter`):
+Note: `Google.Flutter` is **not** available in `winget` (verified 2026-12-26). Use either Chocolatey (Admin shell) or the official git clone (no Admin required, path without spaces):
 ```powershell
-winget install --id Google.Flutter -e
+# Option 1: Official git clone (no Admin required)
+git clone --branch stable https://github.com/flutter/flutter.git C:\src\flutter
+
+# Option 2: Chocolatey (requires elevated Admin shell)
+choco install flutter -y
 ```
-Or download the stable Windows bundle from https://docs.flutter.dev/get-started/install/windows, extract to `C:\src\flutter`, and add `C:\src\flutter\bin` to your user `PATH`.
+Then add `C:\src\flutter\bin` to your user `PATH` and open a new terminal.
 
 ### Android SDK (for Android builds & emulators)
 Install Android Studio (simplest) or Android Command-Line Tools:
