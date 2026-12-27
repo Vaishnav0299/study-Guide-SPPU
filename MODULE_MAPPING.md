@@ -2,7 +2,7 @@
 
 Complete mapping of every existing asset, function, and UI component in the repository to its planned Flutter implementation.
 
-**Status legend:** `Planned` = specified for Phases 3–5 (not yet implemented because Flutter/Dart SDK is not installed); `Keep` = retained untouched for parity and reference.
+**Status legend:** `Migrated` = implemented and verified by automated checks (live visual browser QA pending); `Keep` = retained untouched for parity and reference.
 
 ---
 
@@ -11,17 +11,17 @@ Complete mapping of every existing asset, function, and UI component in the repo
 | Existing component | Existing responsibility | Flutter implementation | Migration status |
 |---|---|---|---|
 | `README.md` | Offline usage instructions & Claude model-answer disclaimer | Retain as-is; surface disclaimer in `exam_view.dart` (already shown in UI) and update/link `SETUP_GUIDE.md` | Keep |
-| `index.html` (CSS, L6–L69) | Light/dark `light-dark(...)` tokens, 6 unit accent colors `--c0..--c5`, responsive breakpoints, tab/table/flow/formula/accordion styles | `lib/app/theme/app_theme.dart`, `app_typography.dart`, `lib/core/utils/breakpoints.dart`, widget styles | Planned (Phase 3) |
-| `index.html` (HTML shell, L1–L69) | Page header, subject nav/select, view tabs, `#map`/`#con`/`#exam` containers, Google Fonts link | `lib/features/study_guide/presentation/study_shell.dart`, `web/index.html`, bundled `assets/fonts/` | Planned (Phase 3–5) |
-| `index.html` (`M`, L73–L495) | 12 syllabus trees (`overview`, `ci`, `dc`, `vr`, `bda`, `sdpd`, `dl`, `ar`, `bi`, `ism`, `rl`, `labs`): 72 units, 338 topics, 1,020 leaves | Extracted via `tool/extract_data.js` → `assets/data/study_data.json` → `Subject`, `Unit`, `Topic` in `models.dart` | Planned (Phase 3) |
-| `index.html` (`P`, `E`, `ci25`, `dl25`, L531–L545) | 10 In-Sem paper specs (`P`) and 18 End-Sem paper specs (`E`, 16 unique) indexing into `NOTES` questions | Extracted into `assets/data/study_data.json` → `ExamPaper` / `PaperQuestion` / `PaperPart` in `models.dart` | Planned (Phase 3) |
-| `index.html` (Parsers & renderer, L496–L565) | `parse()`, `read()`, `body()`, `inl()`, `esc()`, `draw()`, `show()`, `pick()`, `exam()`, `notes()`, event listeners, `hashchange`, `ResizeObserver` | `tool/extract_data.js`, `exam_logic.dart`, `study_providers.dart`, `app_router.dart`, `mind_map_view.dart`, `concepts_view.dart`, `exam_view.dart`, `rich_block_renderer.dart` | Planned (Phase 3–4) |
-| `ci.js` | `window.NOTES.ci` — 6 concepts, 44 questions (417530 Computational Intelligence) | Extracted into `assets/data/study_data.json` (`subjects.ci.notes`) | Planned (Phase 3); original Keep |
-| `dc.js` | `window.NOTES.dc` — 6 concepts, 56 questions, 13 empty `asked` (417531 Distributed Computing) | Extracted into `assets/data/study_data.json` (`subjects.dc.notes`) | Planned (Phase 3); original Keep |
-| `bda.js` | `window.NOTES.bda` — 6 concepts, 45 questions, 18 empty `asked` (417532(B) Big Data Analytics) | Extracted into `assets/data/study_data.json` (`subjects.bda.notes`) | Planned (Phase 3); original Keep |
-| `dl.js` | `window.NOTES.dl` — 6 concepts, 39 questions (417532(D) Deep Learning) | Extracted into `assets/data/study_data.json` (`subjects.dl.notes`) | Planned (Phase 3); original Keep |
-| `bi.js` | `window.NOTES.bi` — 6 concepts, 61 questions, 26 empty `asked` (417533(B) Business Intelligence) | Extracted into `assets/data/study_data.json` (`subjects.bi.notes`) | Planned (Phase 3); original Keep |
-| `rl.js` | `window.NOTES.rl` — 6 concepts, 48 questions, 7 empty `asked` (417533(D) Reinforcement Learning) | Extracted into `assets/data/study_data.json` (`subjects.rl.notes`) | Planned (Phase 3); original Keep |
+| `index.html` (CSS, L6–L69) | Light/dark `light-dark(...)` tokens, 6 unit accent colors `--c0..--c5`, responsive breakpoints, tab/table/flow/formula/accordion styles | `lib/app/theme/app_theme.dart`, `app_typography.dart`, `lib/core/utils/breakpoints.dart`, widget styles | Migrated |
+| `index.html` (HTML shell, L1–L69) | Page header, subject nav/select, view tabs, `#map`/`#con`/`#exam` containers, Google Fonts link | `lib/features/study_guide/presentation/study_shell.dart`, `web/index.html`, bundled `assets/fonts/` | Migrated |
+| `index.html` (`M`, L73–L495) | 12 syllabus trees (`overview`, `ci`, `dc`, `vr`, `bda`, `sdpd`, `dl`, `ar`, `bi`, `ism`, `rl`, `labs`): 72 units, 338 topics, 1,020 leaves | Extracted via `tool/extract_data.js` → `assets/data/study_data.json` → `Subject`, `Unit`, `Topic` in `models.dart` | Migrated |
+| `index.html` (`P`, `E`, `ci25`, `dl25`, L531–L545) | 10 In-Sem paper specs (`P`) and 18 End-Sem paper specs (`E`, 16 unique) indexing into `NOTES` questions | Extracted into `assets/data/study_data.json` → `ExamPaper` / `PaperGroup` / `PaperPart` in `models.dart` | Migrated |
+| `index.html` (Parsers & renderer, L496–L565) | `parse()`, `read()`, `body()`, `inl()`, `esc()`, `draw()`, `show()`, `pick()`, `exam()`, `notes()`, event listeners, `hashchange`, `ResizeObserver` | `tool/extract_data.js`, `exam_logic.dart`, `study_providers.dart`, `app_router.dart`, `mind_map_view.dart`, `concepts_view.dart`, `exam_view.dart`, `rich_block_renderer.dart` | Migrated |
+| `ci.js` | `window.NOTES.ci` — 6 concepts, 44 questions (417530 Computational Intelligence) | Extracted into `assets/data/study_data.json` (`subjects[ci]`) | Migrated; original Keep |
+| `dc.js` | `window.NOTES.dc` — 6 concepts, 56 questions, 13 empty `asked` (417531 Distributed Computing) | Extracted into `assets/data/study_data.json` (`subjects[dc]`) | Migrated; original Keep |
+| `bda.js` | `window.NOTES.bda` — 6 concepts, 45 questions, 18 empty `asked` (417532(B) Big Data Analytics) | Extracted into `assets/data/study_data.json` (`subjects[bda]`) | Migrated; original Keep |
+| `dl.js` | `window.NOTES.dl` — 6 concepts, 39 questions (417532(D) Deep Learning) | Extracted into `assets/data/study_data.json` (`subjects[dl]`) | Migrated; original Keep |
+| `bi.js` | `window.NOTES.bi` — 6 concepts, 61 questions, 26 empty `asked` (417533(B) Business Intelligence) | Extracted into `assets/data/study_data.json` (`subjects[bi]`) | Migrated; original Keep |
+| `rl.js` | `window.NOTES.rl` — 6 concepts, 48 questions, 7 empty `asked` (417533(D) Reinforcement Learning) | Extracted into `assets/data/study_data.json` (`subjects[rl]`) | Migrated; original Keep |
 
 ---
 

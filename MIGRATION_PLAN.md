@@ -1,7 +1,7 @@
 # Migration Plan
 
 **Source system:** Static offline HTML/JS study guide (8 files, `369,527` bytes, no backend/auth/DB).  
-**Status:** Phase 1 complete (approved); Phase 2 documented; Phases 3–8 **blocked on local Flutter/Android SDK installation** (see [SETUP_GUIDE.md](SETUP_GUIDE.md)).
+**Status:** Phases 1–4, 6, and 7 automated checks complete; Phase 5 visual browser QA pending Chrome remote debugging; Phase 8 Web release built (Android APK/AAB blocked on missing `C:\Android\sdk`; iOS requires macOS/Xcode).
 
 ---
 
@@ -39,13 +39,13 @@ To avoid silently inventing or erasing study content, extraction preserves origi
 | Phase | Scope | Key deliverables | Exit criteria | Status |
 |---|---|---|---|---|
 | **Phase 1** | Repository Audit | Evidence-based audit artifact (`phase1_repository_audit.md`) | All 8 files inspected, counts verified, blockers listed, user approved | **Done** |
-| **Phase 2** | Migration Planning | `FLUTTER_ARCHITECTURE.md`, `MIGRATION_PLAN.md`, `MODULE_MAPPING.md`, `API_INTEGRATION.md`, `SETUP_GUIDE.md`, `TESTING.md`, `DEPLOYMENT.md` | Docs accurate, consistent with real repo (no invented backend/auth) | **In progress (this turn)** |
-| **Phase 3** | Flutter Foundation | `flutter create .` (or scaffold preserving root files), `pubspec.yaml` (`flutter_riverpod`, `go_router`), `tool/extract_data.js`, `assets/data/study_data.json`, fonts, Material 3 theme, GoRouter, shared block renderer, state views | `node tool/extract_data.js` passes invariants; `flutter analyze` clean; shell renders on Chrome | **Blocked** (install Flutter SDK) |
-| **Phase 4** | Module Migration | Migrate in order: (1) Syllabus & Mind Map (`overview`, `labs`, 10 subjects), (2) Concepts (6 subjects, 36 units), (3) In-Sem & End-Sem Exam views (293 questions, 10 + 18 papers, filters, accordion, open/close all) | Parity check against `index.html` for all 12 views; unit/widget tests pass | Pending Phase 3 |
-| **Phase 5** | Web Implementation | Responsive desktop/tablet/mobile layouts, `web/index.html` metadata + favicon, hash-to-route compatibility, keyboard navigation, horizontal scroll tables/formulas | Verified in Chrome across `390px`, `768px`, `1024px`, `1440px` widths; zero overflow | Pending Phase 4 |
-| **Phase 6** | Backend / Data Layer Integration | Verify offline `StudyRepository` asset loading, schema validation, error recovery UI, and confirm zero unintended network calls (document backend/API/auth as N/A unless later requested) | Offline run (no network) loads 100% of content & fonts; error state tested | Pending Phase 5 |
-| **Phase 7** | Testing | Node extractor check, Dart unit/widget/navigation tests, `flutter analyze`, manual parity checklist against `index.html` | All tests green; zero analyzer warnings/errors | Pending Phase 6 |
-| **Phase 8** | Production Readiness | `flutter build web --release`, `flutter build apk --release` / `appbundle` (once Android SDK installed), final verification report & commit | Production artifacts built & smoke-tested; docs updated with exact commands/results | Pending Phase 7 |
+| **Phase 2** | Migration Planning | `FLUTTER_ARCHITECTURE.md`, `MIGRATION_PLAN.md`, `MODULE_MAPPING.md`, `API_INTEGRATION.md`, `SETUP_GUIDE.md`, `TESTING.md`, `DEPLOYMENT.md` | Docs accurate, consistent with real repo (no invented backend/auth) | **Done** (`20e2994`) |
+| **Phase 3** | Flutter Foundation | Flutter 3.50.4 / Dart 3.14.4 scaffold, `pubspec.yaml` (`flutter_riverpod`, `go_router`), `tool/extract_data.js`, `assets/data/study_data.json`, 9 `.ttf` fonts, Material 3 theme, GoRouter, `RichBlockRenderer`, `.github/workflows/ci.yml` | `node tool/extract_data.js --check` passes; `flutter analyze` clean; `flutter test` green | **Done** (`7d8292f`) |
+| **Phase 4** | Module Migration | `exam_logic.dart`, `StudyShell`, `MindMapView` (`CustomPainter`), `ConceptsView`, `ExamView`, `QuestionCard`, unit/widget/integration tests | Parity across all 12 views; `flutter test` green; Web build green | **Done** (`a687299`) |
+| **Phase 5** | Web Implementation | Responsive layouts (`390px`–`1440px`), `web/index.html`, `web/manifest.json`, legacy `#id` redirects, automated overflow tests | Automated responsive tests passed; **live browser visual QA pending** (Chrome `DevToolsActivePort` disabled) | **Automated done / Visual QA pending** |
+| **Phase 6** | Backend / Data Layer Integration | Verified offline `StudyRepository` asset loading, schema validation, error handling (backend/API/auth/RBAC confirmed N/A) | `node tool/extract_data.js --check` + unit/integration tests pass; zero runtime network calls | **Done (offline-only)** |
+| **Phase 7** | Testing | `node tool/extract_data.js --check`, `flutter analyze --no-fatal-infos`, `flutter test` (24/24) | Zero errors/warnings, 24/24 tests pass; manual visual checklist still open | **Automated done** |
+| **Phase 8** | Production Readiness | `flutter build web --release --base-href "/study-Guide-SPPU/"` (Wasm dry run succeeded), Android APK/AAB, iOS IPA, verification report | Web release built; Android blocked on missing `C:\Android\sdk`; iOS unavailable on Windows | **Web done / Mobile blocked** |
 
 ---
 
