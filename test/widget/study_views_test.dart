@@ -26,6 +26,7 @@ void main() {
     addTearDown(router.dispose);
     await tester.pumpWidget(
       ProviderScope(
+        key: ValueKey(location),
         overrides: [studyDataProvider.overrideWith((ref) async => studyData)],
         child: StudyGuideApp(router: router),
       ),
@@ -34,20 +35,38 @@ void main() {
   }
 
   testWidgets('MindMap toggles branches and Open/Close all without overflow across breakpoints', (tester) async {
-    for (final width in [390.0, 768.0, 1024.0, 1440.0]) {
+    for (final width in [390.0, 640.0, 768.0, 1024.0, 1120.0, 1440.0]) {
       await pumpAt(tester, '/subject/ci', size: Size(width, 900));
-      expect(tester.takeException(), isNull, reason: 'No overflow at width=$width');
+      expect(tester.takeException(), isNull, reason: 'Collapsed overflow at width=$width');
+      expect(find.text('Open all branches'), findsOneWidget);
+
+      await tester.tap(find.text('Open all branches'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: 'Expanded overflow at width=$width');
+      expect(find.text('Close all branches'), findsOneWidget);
+      if (width == 1440.0) {
+        expect(find.text('Intelligent waste classification system'), findsOneWidget);
+      }
+
+      await tester.tap(find.text('Close all branches'));
+      await tester.pumpAndSettle();
       expect(find.text('Open all branches'), findsOneWidget);
     }
+  });
 
-    await tester.tap(find.text('Open all branches'));
-    await tester.pumpAndSettle();
-    expect(find.text('Close all branches'), findsOneWidget);
-    expect(find.text('Intelligent waste classification system'), findsOneWidget);
-
-    await tester.tap(find.text('Close all branches'));
-    await tester.pumpAndSettle();
-    expect(find.text('Open all branches'), findsOneWidget);
+  testWidgets('Concepts and Exam views render without overflow on mobile and tablet', (tester) async {
+    final checks = {
+      '/subject/ci?tab=con': 'I. Introduction to CI',
+      '/subject/dc?tab=end': 'Open all answers',
+      '/subject/dc?tab=end&paper=May%202025': 'Answer Q1 or Q2, 18 marks',
+    };
+    for (final entry in checks.entries) {
+      for (final size in [const Size(390, 844), const Size(768, 1024)]) {
+        await pumpAt(tester, entry.key, size: size);
+        expect(find.text(entry.value), findsOneWidget, reason: 'Missing content at ${entry.key}');
+        expect(tester.takeException(), isNull, reason: 'Overflow at ${entry.key} size=$size');
+      }
+    }
   });
 
   testWidgets('Concepts tab displays all 6 units', (tester) async {
