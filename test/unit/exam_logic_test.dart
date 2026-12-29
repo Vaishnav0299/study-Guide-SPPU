@@ -71,4 +71,24 @@ void main() {
     expect(formatAskedCaption(single, unitName: 'Unit One'), contains('Asked: '));
     expect(formatAskedCaption(single, unitName: 'Unit One', includeAsked: false), 'Unit ${single.displayUnit == 1 ? 'I' : 'II'}, Unit One.');
   });
+
+  test('filterAndGroupQuestions supports case-insensitive search across question and answer blocks', () {
+    final ci = data.subjectById('ci');
+    final endQ = buildExamQuestions(ci, ExamType.endSem);
+    final devanagari = filterAndGroupQuestions(
+      endQ,
+      data.markBuckets,
+      type: ExamType.endSem,
+      query: 'मुझे संगीत',
+    );
+    expect(devanagari.expand((g) => g.items).map((x) => x.question.index), contains(30));
+
+    final none = filterAndGroupQuestions(
+      endQ,
+      data.markBuckets,
+      type: ExamType.endSem,
+      query: 'zzz_no_such_term_xyz',
+    );
+    expect(none, isEmpty);
+  });
 }

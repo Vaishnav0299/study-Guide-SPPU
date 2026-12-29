@@ -79,7 +79,9 @@ List<QuestionGroup> filterAndGroupQuestions(
   required ExamType type,
   int? bucketId,
   int? unitFilter,
+  String query = '',
 }) {
+  final normalized = query.trim().toLowerCase();
   final groups = <QuestionGroup>[];
   for (final bucket in buckets) {
     if (type == ExamType.endSem && bucketId != null && bucket.id != bucketId) {
@@ -90,7 +92,8 @@ List<QuestionGroup> filterAndGroupQuestions(
           (x) =>
               x.maxMarks >= bucket.min &&
               x.maxMarks <= bucket.max &&
-              (unitFilter == null || x.displayUnit == unitFilter),
+              (unitFilter == null || x.displayUnit == unitFilter) &&
+              (normalized.isEmpty || matchesQuestionQuery(x, normalized)),
         )
         .toList()
       ..sort((a, b) {
@@ -103,6 +106,27 @@ List<QuestionGroup> filterAndGroupQuestions(
   }
   return groups;
 }
+
+bool matchesQuestionQuery(ExamQuestionView item, String normalizedQuery) {
+  if (item.question.text.toLowerCase().contains(normalizedQuery)) return true;
+  if (item.askedLabels.any((l) => l.toLowerCase().contains(normalizedQuery))) return true;
+  for (final block in item.question.blocks) {
+    if (_blockContains(block, normalizedQuery)) return true;
+  }
+  return false;
+}
+
+bool _spansContain(List<InlineSpanData> spans, String query) =>
+    spans.any((s) => s.text.toLowerCase().contains(query));
+
+bool _blockContains(ContentBlock block, String query) => switch (block) {
+      ParagraphBlock(:final spans) || FormulaBlock(:final spans) => _spansContain(spans, query),
+      ListBlock(:final items) => items.any((it) => _spansContain(it, query)),
+      FlowBlock(:final steps) => steps.any((st) => _spansContain(st, query)),
+      TableBlock(:final headers, :final rows) =>
+        headers.any((c) => _spansContain(c, query)) ||
+            rows.any((r) => r.any((c) => _spansContain(c, query))),
+    };
 
 String formatAskedCaption(
   ExamQuestionView item, {

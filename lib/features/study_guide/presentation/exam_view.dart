@@ -36,6 +36,14 @@ class ExamView extends StatefulWidget {
 
 class _ExamViewState extends State<ExamView> {
   final Set<String> _openCards = {};
+  final TextEditingController _searchCtrl = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
 
   @override
   void didUpdateWidget(covariant ExamView oldWidget) {
@@ -44,6 +52,10 @@ class _ExamViewState extends State<ExamView> {
         oldWidget.examType != widget.examType ||
         oldWidget.selectedPaper != widget.selectedPaper) {
       _openCards.clear();
+      if (oldWidget.subject.id != widget.subject.id || oldWidget.examType != widget.examType) {
+        _searchCtrl.clear();
+        _query = '';
+      }
     }
   }
 
@@ -91,6 +103,7 @@ class _ExamViewState extends State<ExamView> {
             type: widget.examType,
             bucketId: widget.selectedBucketId,
             unitFilter: effectiveUnit,
+            query: _query,
           )
         : const <QuestionGroup>[];
 
@@ -229,6 +242,42 @@ class _ExamViewState extends State<ExamView> {
               ),
             ],
           ),
+          if (validPaper == null) ...[
+            const SizedBox(height: 12),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: TextField(
+                controller: _searchCtrl,
+                onChanged: (value) => setState(() => _query = value),
+                style: AppTypography.body(15, color: p.ink),
+                decoration: InputDecoration(
+                  hintText: 'Search questions or answers',
+                  hintStyle: AppTypography.body(15, color: p.soft),
+                  prefixIcon: Icon(Icons.search, color: p.soft),
+                  suffixIcon: _query.isEmpty
+                      ? null
+                      : IconButton(
+                          tooltip: 'Clear search',
+                          onPressed: () {
+                            _searchCtrl.clear();
+                            setState(() => _query = '');
+                          },
+                          icon: Icon(Icons.close, color: p.soft),
+                        ),
+                  isDense: true,
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(22),
+                    borderSide: BorderSide(color: p.line, width: 2),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(22),
+                    borderSide: BorderSide(color: p.units[1], width: 2),
+                  ),
+                ),
+              ),
+            ),
+          ],
           const SizedBox(height: 12),
           if (activePaper != null) ...[
             for (var i = 0; i < activePaper.groups.length; i++) ...[
@@ -284,9 +333,10 @@ class _ExamViewState extends State<ExamView> {
                 ),
             ],
           ] else if (grouped.isEmpty) ...[
-            const EmptyStateView(
-              message:
-                  'No questions of this size in this unit in these papers. Choose another unit or mark range.',
+            EmptyStateView(
+              message: _query.trim().isNotEmpty
+                  ? 'No questions match "${_query.trim()}". Clear search or adjust filters.'
+                  : 'No questions of this size in this unit in these papers. Choose another unit or mark range.',
             ),
           ] else ...[
             for (final grp in grouped) ...[

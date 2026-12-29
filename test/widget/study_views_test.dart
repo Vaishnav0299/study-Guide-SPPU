@@ -135,4 +135,19 @@ void main() {
     expect(find.text('End-Sem'), findsNothing);
     expect(find.text('Computer Laboratories III and IV'), findsWidgets);
   });
+
+  testWidgets('ExamView search filters questions and clears cleanly', (tester) async {
+    await pumpAt(tester, '/subject/ci?tab=end');
+    await tester.enterText(find.byType(TextField), 'Seq2Seq');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Seq2Seq'), findsWidgets);
+
+    await tester.enterText(find.byType(TextField), 'zzz_no_match');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('No questions match "zzz_no_match"'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Clear search'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('No questions match'), findsNothing);
+  });
 }
