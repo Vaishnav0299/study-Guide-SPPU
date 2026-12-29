@@ -80,7 +80,7 @@ void main() {
     expect(find.textContaining('Computational Intelligence (CI) builds systems'), findsOneWidget);
   });
 
-  testWidgets('ci End-Sem Unit V renders Devanagari translation example', (tester) async {
+  testWidgets('ci End-Sem Unit V renders Romanized translation example', (tester) async {
     await pumpAt(tester, '/subject/ci?tab=end&unit=5');
     final qText = studyData.subjectById('ci').questions[30].text;
     final finder = find.text(qText);
@@ -88,7 +88,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(finder);
     await tester.pumpAndSettle();
-    expect(find.textContaining('मुझे संगीत पसंद है'), findsOneWidget);
+    expect(find.textContaining('Mujhe sangeet pasand hai'), findsOneWidget);
   });
 
   testWidgets('dc End-Sem shows May 2025 mixed-unit warning and toggles answers', (tester) async {
@@ -116,15 +116,15 @@ void main() {
     expect(find.text('−'), findsOneWidget);
   });
 
-  testWidgets('Theme button cycles system -> light -> dark -> system', (tester) async {
+  testWidgets('Theme button defaults to dark and cycles dark -> light -> system', (tester) async {
     await pumpAt(tester, '/subject/ci');
-    expect(find.byTooltip('Theme: system'), findsOneWidget);
-    await tester.tap(find.byTooltip('Theme: system'));
+    expect(find.byTooltip('Theme: dark'), findsOneWidget);
+    await tester.tap(find.byTooltip('Theme: dark'));
     await tester.pumpAndSettle();
     expect(find.byTooltip('Theme: light'), findsOneWidget);
     await tester.tap(find.byTooltip('Theme: light'));
     await tester.pumpAndSettle();
-    expect(find.byTooltip('Theme: dark'), findsOneWidget);
+    expect(find.byTooltip('Theme: system'), findsOneWidget);
   });
 
   testWidgets('Subject without notes hides tabs and keeps labs credit note', (tester) async {

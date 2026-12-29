@@ -15,7 +15,7 @@
 | Navigation | `go_router` (hash/path URL strategy on Web) | Deep linking to subject, tab, paper, unit, and mark-bucket filters |
 | Data loading | `rootBundle` + JSON asset (`assets/data/study_data.json`) | Mirrors the original zero-server offline model (~370 KB source data); single source of truth |
 | Rendering | Native Flutter widgets + `CustomPainter` for mind-map curves | Replaces raw `innerHTML` and SVG Bézier paths with type-safe, accessible widgets |
-| Theming | Material 3 `ThemeData` (light + dark), `ThemeMode.system` default + optional toggle | Matches CSS `light-dark(...)` and `:root[data-theme=light|dark]` hooks in `index.html` |
+| Theming | Material 3 `ThemeData` (dark default + light + system toggle) | Dark-first study experience matching `index.html` `--c0..--c5` palette |
 | Persistence | None required initially | Original app has zero `localStorage`/cookie persistence; user-preference persistence (e.g., theme toggle) can be added only if requested |
 
 ---
@@ -33,7 +33,7 @@ lib/
       app_router.dart            # GoRouter routes + query-param deep linking
     theme/
       app_theme.dart             # Material 3 color schemes + 6 unit accent colors (--c0..--c5)
-      app_typography.dart        # Gabarito/Figtree + math & Devanagari fallback chain
+      app_typography.dart        # Gabarito/Figtree + math fallback chain
   core/
     errors/
       app_failure.dart           # Asset load / JSON schema error wrapper
@@ -123,8 +123,8 @@ Matches the existing CSS breakpoints in `index.html`:
 ### Font & script coverage
 
 - Source uses **Gabarito** (500, 700, 800) for headings/nav/badges and **Figtree** (400, 500, 600) for body copy.
-- Content contains Greek/math Unicode symbols (`Σ`, `∂`, `∇`, `∈`, `≤`, `≥`, `≈`, `√`, `⌊`, `⌋`, `⟨`, `⟩`, superscripts/subscripts, combining marks `̂`, `̃`, `̄`) and **Devanagari** examples in `ci.js` and `dl.js` (`"मुझे संगीत पसंद है"`, `"आप कैसे हैं?"`).
-- Bundle `Gabarito` and `Figtree` locally in `assets/fonts/` for offline parity (never rely on runtime Google Fonts fetches), and configure `fontFamilyFallback` with a Devanagari/math-capable font (e.g., `Noto Sans Devanagari` + `Noto Sans Math` or system fallback on mobile, explicitly verifying on Flutter Web CanvasKit so no tofu boxes `□` appear).
+- Content contains Greek/math Unicode symbols (`Σ`, `∂`, `∇`, `∈`, `≤`, `≥`, `≈`, `√`, `⌊`, `⌋`, `⟨`, `⟩`, superscripts/subscripts, combining marks `̂`, `̃`, `̄`). The two Devanagari NLP examples from `ci.js` and `dl.js` are Romanized during extraction (`tool/extract_data.js`), so no Devanagari font is bundled.
+- Bundle `Gabarito`, `Figtree`, and `NotoSansMath` locally in `assets/fonts/` for offline rendering without runtime Google Fonts fetches.
 
 ---
 

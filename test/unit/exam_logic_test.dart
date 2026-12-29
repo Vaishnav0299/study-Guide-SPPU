@@ -75,13 +75,13 @@ void main() {
   test('filterAndGroupQuestions supports case-insensitive search across question and answer blocks', () {
     final ci = data.subjectById('ci');
     final endQ = buildExamQuestions(ci, ExamType.endSem);
-    final devanagari = filterAndGroupQuestions(
+    final romanized = filterAndGroupQuestions(
       endQ,
       data.markBuckets,
       type: ExamType.endSem,
-      query: 'मुझे संगीत',
+      query: 'mujhe sangeet',
     );
-    expect(devanagari.expand((g) => g.items).map((x) => x.question.index), contains(30));
+    expect(romanized.expand((g) => g.items).map((x) => x.question.index), contains(30));
 
     final none = filterAndGroupQuestions(
       endQ,

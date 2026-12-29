@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 abstract final class AppTypography {
   static const String displayFamily = 'Gabarito';
   static const String bodyFamily = 'Figtree';
-  static const List<String> fallback = ['NotoSansDevanagari', 'NotoSansMath'];
+  static const List<String> fallback = ['NotoSansMath'];
 
   static TextStyle display(double size, {FontWeight weight = FontWeight.w700, Color? color, double? height}) =>
       TextStyle(

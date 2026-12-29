@@ -47,18 +47,33 @@ function loadSourceData() {
   return ctx.window.__OUT && { ...ctx.window.__OUT, NOTES: ctx.window.NOTES };
 }
 
+// Transliterate the two Devanagari NLP examples so the Flutter bundle needs no Devanagari font.
+const DEVANAGARI_REPLACEMENTS = [
+  ['मुझे संगीत पसंद है', 'Mujhe sangeet pasand hai'],
+  ['आप कैसे हैं?', 'Aap kaise hain?'],
+];
+
+function stripDevanagari(text) {
+  let out = text;
+  for (const [src, dst] of DEVANAGARI_REPLACEMENTS) {
+    out = out.replaceAll(src, dst);
+  }
+  return out;
+}
+
 function parseInline(text) {
   if (!text) return [];
+  const clean = stripDevanagari(text);
   const spans = [];
   const re = /\*\*(.+?)\*\*/g;
   let last = 0;
   let m;
-  while ((m = re.exec(text)) !== null) {
-    if (m.index > last) spans.push({ text: text.slice(last, m.index), bold: false });
+  while ((m = re.exec(clean)) !== null) {
+    if (m.index > last) spans.push({ text: clean.slice(last, m.index), bold: false });
     spans.push({ text: m[1], bold: true });
     last = m.index + m[0].length;
   }
-  if (last < text.length) spans.push({ text: text.slice(last), bold: false });
+  if (last < clean.length) spans.push({ text: clean.slice(last), bold: false });
   return spans;
 }
 
@@ -306,8 +321,9 @@ function validateAndCollectWarnings(data) {
   }
 
   const serialized = JSON.stringify(data);
-  assert(serialized.includes('मुझे संगीत पसंद है'), 'Missing Devanagari sample from ci.js');
-  assert(serialized.includes('आप कैसे हैं?'), 'Missing Devanagari sample from dl.js');
+  assert(!/[\u0900-\u097F]/.test(serialized), 'Unexpected Devanagari text remained in study_data.json');
+  assert(serialized.includes('Mujhe sangeet pasand hai'), 'Missing Romanized sample from ci.js');
+  assert(serialized.includes('Aap kaise hain?'), 'Missing Romanized sample from dl.js');
   assert(serialized.includes('MITRE ATT&CK'), 'Missing raw ampersand sample from dc.js');
   assert(serialized.includes('<- median'), 'Missing raw angle-bracket R sample from bda.js');
 
