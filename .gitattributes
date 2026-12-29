@@ -1,0 +1,2 @@
+# tool/extract_data.js --check compares this file byte for byte, so keep LF on Windows.
+assets/data/study_data.json text eol=lf
