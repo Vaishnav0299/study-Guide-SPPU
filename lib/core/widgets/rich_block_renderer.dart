@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../app/theme/app_theme.dart';
 import '../../features/study_guide/domain/models.dart';
 
-/// Renders typed ContentBlock AST nodes produced by tool/extract_data.js without raw HTML.
+/// Renders typed ContentBlock AST nodes from assets/data/study_data.json without raw HTML.
 class RichBlockRenderer extends StatelessWidget {
   const RichBlockRenderer({
     super.key,
