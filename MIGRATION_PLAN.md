@@ -64,6 +64,6 @@ Because Phase 1 was approved without overriding the open questions, Phase 2 proc
 |---|---|---|
 | Flutter/Dart & Android SDK not installed locally | Blocks Phases 3–8 compilation, tests, and builds | Follow [SETUP_GUIDE.md](SETUP_GUIDE.md) (`winget`/`choco` install + `flutter doctor`). |
 | iOS build impossible on Windows host | Cannot generate IPA locally | Use macOS machine or CI (e.g., GitHub Actions `macos-latest`) when iOS artifact is needed. |
-| Missing math/Devanagari glyphs on Flutter Web CanvasKit | `□` tofu boxes in formulas and Hindi NLP examples (`ci.js`, `dl.js`) | Configure bundled `fontFamilyFallback` and test specifically on those two examples. |
+| Missing math glyphs on Flutter Web CanvasKit | `□` tofu boxes in formulas | Bundle `NotoSansMath-400.ttf` in `fontFamilyFallback`; Devanagari examples are Romanized during extraction so no Devanagari font is needed. |
 | Wide mind-map trees overflowing narrow widths | Poor readability on phones/tablets | Preserve the 3-tier responsive layout (`two` / `one` / `tall`) with `InteractiveViewer` optional only if needed on very wide trees. |
 | Data drift between original JS files and extracted JSON | Mismatched answers during migration | Keep `tool/extract_data.js` deterministic with hard assertions on totals (`12`/`72`/`338`/`1020`/`36`/`293`/`10`/`18`). |

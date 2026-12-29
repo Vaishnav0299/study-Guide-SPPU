@@ -97,4 +97,4 @@ flutter build ios --release
 Download and place into `assets/fonts/` (declared in `pubspec.yaml`):
 - `Gabarito` (weights 500, 700, 800)
 - `Figtree` (weights 400, 500, 600)
-- Devanagari/math fallback font (e.g., `NotoSansDevanagari-Regular.ttf` and `NotoSansMath-Regular.ttf`) so the Hindi NLP translation examples (`ci.js`, `dl.js`) and math symbols render reliably offline across Android, iOS, and Flutter Web CanvasKit.
+- Math fallback font (`NotoSansMath-Regular.ttf` / `NotoSansMath-400.ttf`) so math symbols render reliably offline across Android, iOS, and Flutter Web CanvasKit. Devanagari fonts are not needed because the two Hindi NLP examples are Romanized in `tool/extract_data.js`.

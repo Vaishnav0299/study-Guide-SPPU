@@ -38,12 +38,6 @@ flutter:
           weight: 500
         - asset: assets/fonts/Figtree-600.ttf
           weight: 600
-    - family: NotoSansDevanagari
-      fonts:
-        - asset: assets/fonts/NotoSansDevanagari-400.ttf
-          weight: 400
-        - asset: assets/fonts/NotoSansDevanagari-600.ttf
-          weight: 600
     - family: NotoSansMath
       fonts:
         - asset: assets/fonts/NotoSansMath-400.ttf

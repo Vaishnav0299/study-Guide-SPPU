@@ -5,11 +5,11 @@ import 'package:study_guide_sppu/core/widgets/rich_block_renderer.dart';
 import 'package:study_guide_sppu/features/study_guide/domain/models.dart';
 
 void main() {
-  testWidgets('RichBlockRenderer renders all 5 block types, raw chars, and Devanagari', (tester) async {
+  testWidgets('RichBlockRenderer renders all 5 block types and raw chars', (tester) async {
     const blocks = <ContentBlock>[
       ParagraphBlock([
         InlineSpanData(text: 'MITRE ATT&CK ', bold: true),
-        InlineSpanData(text: 'and x < 0, आप कैसे हैं?', bold: false),
+        InlineSpanData(text: 'and x < 0, Aap kaise hain?', bold: false),
       ]),
       FormulaBlock([InlineSpanData(text: 'df <- median(x)', bold: false)]),
       ListBlock([
@@ -45,7 +45,7 @@ void main() {
     );
 
     expect(find.textContaining('MITRE ATT&CK'), findsOneWidget);
-    expect(find.textContaining('x < 0, आप कैसे हैं?'), findsOneWidget);
+    expect(find.textContaining('x < 0, Aap kaise hain?'), findsOneWidget);
     expect(find.text('df <- median(x)'), findsOneWidget);
     expect(find.text('First bullet'), findsOneWidget);
     expect(find.text('Input'), findsOneWidget);
